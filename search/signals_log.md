@@ -369,3 +369,47 @@
 - **0.367** [[AINews] Black October](https://latent.space/p/ainews-black-october/) — Latent Space, Fri, 23 Oct 2026 10:09:29 GMT
 - **0.317** [Meta shakes up the frontiers, open and closed](https://www.interconnects.ai/p/meta-shakes-up-the-frontiers-open) — Interconnects AI, Sat, 17 Oct 2026 14:06:54 GMT
 
+
+## Scan — 2026-12-01T18:42+00:00
+(35 new item(s) this run)
+
+### target_role (job-search, ai-initiative)
+
+`83df6ed9` · nomic-embed-text · 2,008 chars · max 0.676 · median 0.526 · min 0.375
+
+- **0.676** [Who Decides How AI Thinks? A Weekly digest Sep, 26 - Oct, 3](https://turingpost.substack.com/p/who-decides-how-ai-thinks-a-weekly) — Turing Post, Wed, 04 Nov 2026 01:20:19 GMT
+- **0.672** [From AI Routing to Coding Agents: What We’re Building and What We’re Keeping](https://turingpost.substack.com/p/from-ai-routing-to-coding-agents) — Turing Post, Thu, 19 Nov 2026 12:51:42 GMT
+- **0.643** [How Clay Builds GTM Agents — Jeff Barg, Head of AI](https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/) — Latent Space, Thu, 26 Nov 2026 23:02:48 GMT
+- **0.635** [How Canva Competes in the AI Era: Models, Evals & MCP](https://latent.space/p/canva/) — Latent Space, Mon, 30 Nov 2026 15:00:00 GMT
+- **0.633** [Inside the AI Training Data Market — Gabe Greenberg, G2i](https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/) — Latent Space, Fri, 27 Nov 2026 22:19:18 GMT
+- **0.633** [🔬 Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research](https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/) — Latent Space, Mon, 30 Nov 2026 18:51:36 GMT
+- **0.616** [The Revolution vs The Renaissance — Thariq Shihipar, OpenAI](https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/) — Latent Space, Wed, 25 Nov 2026 22:28:01 GMT
+- **0.609** [How AI Work Becomes Reusable. A Weekly digest Nov,4 - Nov,11](https://turingpost.substack.com/p/how-ai-work-becomes-reusable-a-weekly) — Turing Post, Thu, 12 Nov 2026 01:17:36 GMT
+- **0.599** [Open-source AI without Jensen](https://www.interconnects.ai/p/open-source-ai-without-jensen) — Interconnects AI, Sat, 14 Nov 2026 12:23:15 GMT
+- **0.594** [The War Against Slop and an Emerging Weapon to Fight it: Formal Verification](https://latent.space/p/formal-verification/) — Latent Space, Fri, 20 Nov 2026 21:18:41 GMT
+- **0.591** [Jensen is OUT!? Fable 5.2 and the Anthropic IPO, Gemini 4 Carbon and Hydrogen, live from AI Engineer](https://sub.thursdai.news/p/jensen-is-out-fable-52-and-the-anthropic) — ThursdAI, Fri, 13 Nov 2026 03:53:48 GMT
+- **0.590** [The weekly AI digest: Jensen Huang Returns, NCM Takes On the Memory Wall, and JEPA Asks “What If?”](https://turingpost.substack.com/p/the-weekly-ai-digest-jensen-huang) — Turing Post, Wed, 25 Nov 2026 00:43:41 GMT
+- **0.565** [Riemann proved with Claude, Jensen is BACK at Nvidia, is P vs NP next? & more AI news | ThursdAI Nov 26](https://sub.thursdai.news/p/the-riemann-hypothesis-has-a-proof) — ThursdAI, Thu, 26 Nov 2026 22:43:36 GMT
+- **0.556** [Scaling Linear’s GTM to $100M ARR — Cristina Cordova, COO](https://latent.space/p/linear-scaling/) — Latent Space, Thu, 19 Nov 2026 23:58:21 GMT
+- **0.556** [Building Visual Intelligence — Andreas Blattmann & Dustin Podell, Black Forest Labs](https://latent.space/p/bfl/) — Latent Space, Mon, 16 Nov 2026 21:38:03 GMT
+- **0.538** [[AINews] Jensen Is Back! and OpenAI Shows Its Pretraining Curve, joined by Microsoft](https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/) — Latent Space, Tue, 24 Nov 2026 04:14:16 GMT
+- **0.528** [ThursdAI - Nov 5 - Is it completely over for AI?](https://sub.thursdai.news/p/thursdai-nov-5-is-it-completely-over) — ThursdAI, Fri, 06 Nov 2026 02:01:48 GMT
+- **0.526** [Why Linear says Issue Tracking is Dead — Cristina Cordova, COO](https://latent.space/p/why_linear_says_issue_tracking_is_dead_cristina_cordova_coo/) — Latent Space, Thu, 19 Nov 2026 23:38:57 GMT
+- **0.518** [My recent talks on the state of post-training & open models](https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post) — Interconnects AI, Mon, 30 Nov 2026 14:15:28 GMT
+- **0.517** [Cloudflare Joins the Jevolution and Labels Itself a Neolab](https://latent.space/p/cloudflare/) — Latent Space, Tue, 17 Nov 2026 15:00:00 GMT
+- **0.516** [[AINews] Inside the exploding Coding Data Market](https://latent.space/p/ainews-inside-the-exploding-coding-data-market/) — Latent Space, Sat, 28 Nov 2026 03:45:59 GMT
+- **0.515** [Historic ANT IPO, Jensen wants back, Gemini Neon beats GPT 6.2 Sol/Astra & more AI news | ThursdAI Nov 19](https://sub.thursdai.news/p/historic-ant-ipo-jensen-wants-back) — ThursdAI, Fri, 20 Nov 2026 02:18:22 GMT
+- **0.501** [[AINews] Anthropic successfully completes largest IPO in history, valued at $1.5T](https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/) — Latent Space, Fri, 20 Nov 2026 07:12:24 GMT
+- **0.498** [[AINews] Gemini 4 Neon: GDM's Opus/Sol Contender](https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/) — Latent Space, Thu, 19 Nov 2026 07:07:43 GMT
+- **0.498** [Qwen 3.8 27B on my laptop can interpret model weights, too](https://simonw.substack.com/p/qwen-38-27b-on-my-laptop-can-interpret) — Simon Willison's Newsletter, Tue, 03 Nov 2026 18:36:57 GMT
+- **0.489** [[AINews] Perplexity hits a $1B revenue run rate, up 4x in 2026](https://latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/) — Latent Space, Tue, 17 Nov 2026 09:24:56 GMT
+- **0.483** [How big is the open model economy today?](https://www.interconnects.ai/p/how-well-can-we-measure-open-model) — Interconnects AI, Wed, 04 Nov 2026 16:35:44 GMT
+- **0.482** [[AINews] GPT-6.2 Astra, the #2 Frontier Model is better and 20%-600% cheaper, but has mixed reviews; 6.2 Sol likely main workhorse](https://latent.space/p/ainews-gpt-6-2-astra-the-2-frontier-model-is-better-and-20-600-cheaper-but-has-mixed-reviews-6-2-sol/) — Latent Space, Wed, 18 Nov 2026 10:19:04 GMT
+- **0.475** [[AINews] Gemini 4 Neon marks GDM's full return as a Frontier Lab](https://latent.space/p/ainews-gemini-4-neon-marks-gdm-s-full-return-as-a-frontier-lab/) — Latent Space, Wed, 25 Nov 2026 04:29:07 GMT
+- **0.452** [[AINews] Situational Awareness: 2 years in to "The Decade Ahead"](https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/) — Latent Space, Mon, 30 Nov 2026 22:02:40 GMT
+- **0.442** [Three LLM inflection points in twelve months](https://simonw.substack.com/p/three-llm-inflection-points-in-twelve) — Simon Willison's Newsletter, Tue, 24 Nov 2026 23:18:26 GMT
+- **0.431** [Locating the source of a mysterious beep with Claude](https://simonw.substack.com/p/locating-the-source-of-a-mysterious) — Simon Willison's Newsletter, Tue, 10 Nov 2026 07:41:51 GMT
+- **0.394** [[AINews] Math Proofs Are Landing Faster Than We Can Read Them](https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/) — Latent Space, Wed, 25 Nov 2026 22:23:41 GMT
+- **0.386** [Running the full server-side Datasette Python app in the browser with service workers and Pyodide](https://simonw.substack.com/p/running-the-full-server-side-datasette) — Simon Willison's Newsletter, Tue, 17 Nov 2026 23:20:57 GMT
+- **0.375** [[AINews] Riemann Hypothesis proved...twice independently](https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/) — Latent Space, Sat, 21 Nov 2026 05:02:13 GMT
+
