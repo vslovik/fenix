@@ -12,8 +12,7 @@ looking for." Fixes the recall problem structurally — a Latent Space post abou
 orchestration patterns matches a "want agentic work" vector even with zero literal keyword
 overlap.
 
-Stack: `nomic-embed-text` via Ollama — already running on this machine, already used in
-`homeserve/group-data-poc`. Zero new infra, no API keys, no rate limits, fully local.
+Stack: `nomic-embed-text` via Ollama — already running on this machine. Zero new infra, no API keys, no rate limits, fully local.
 
 ## 2. Write your own fancy position — the query vector
 
