@@ -44,7 +44,7 @@ fenix stats                               # corpus size
 fenix reindex                             # rebuild vectors after changing model or metric
 ```
 
-**Requirements:** [uv](https://docs.astral.sh/uv/), and Ollama serving `nomic-embed-text`
+**Prerequisites:** [uv](https://docs.astral.sh/uv/), and Ollama serving `nomic-embed-text`
 (embeddings) and `qwen2.5:7b` (generation). Both models are configurable in
 `src/fenix/embedding.py`.
 
