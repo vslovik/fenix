@@ -1,8 +1,8 @@
 # How do you know a position file is any good?
 
-*2026-09-05*
+*05/09/2026*
 
-`lessons/embedding-anchors.md` shows how to *tune* an anchor: score it against some postings,
+[embedding-anchors.md](embedding-anchors.md) shows how to *tune* an anchor: score it against some postings,
 edit, re-score, keep what helps. That worked — it overturned a document that read perfectly
 well. But it was done once, by hand, in a scratch file that no longer exists, and that leaves
 three problems the tuning session never had to face.
@@ -96,7 +96,7 @@ Three quantities would show it, and all three need a time series:
 - **centroid distance** — similarity to the mean of everything scanned. Rising means the anchor
   is becoming generic: it will match everything and separate nothing.
 
-There is no time series. `signals_log.md` holds seven scan blocks: one with no scores at all
+There is no time series. [signals_log.md](../search/signals_log.md) holds seven scan blocks: one with no scores at all
 (an earlier format, grouped by source), five from a single afternoon of development against
 anchors that no longer exist, and one from three weeks later. Two usable points, differently
 anchored.

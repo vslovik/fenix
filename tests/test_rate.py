@@ -4,13 +4,13 @@ from fenix.rate import parse_scans, precision_at_k
 
 LOG = """# Signals log
 
-## Scan — 2026-08-15T07:38+00:00
+## Scan — 15/08/2026 07:38 UTC
 
 ### Latent Space
 
 - [An unscored item](https://example.com/a) — Fri, 14 Aug 2026 05:30:39 GMT
 
-## Scan — 2026-09-05T06:09+00:00
+## Scan — 05/09/2026 06:09 UTC
 (2 new item(s) this run)
 
 ### target_role (job-search, ai-initiative)
@@ -25,7 +25,7 @@ def test_unscored_scans_are_skipped():
     """The earliest logged scans predate scoring and were grouped by source."""
     scans = parse_scans(LOG)
     assert len(scans) == 1
-    assert scans[0]["at"] == "2026-09-05T06:09+00:00"
+    assert scans[0]["at"] == "05/09/2026 06:09 UTC"
 
 
 def test_parses_items_under_their_position():

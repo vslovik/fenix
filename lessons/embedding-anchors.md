@@ -1,6 +1,6 @@
 # What a similarity anchor actually does
 
-*2026-08-28*
+*28/08/2026*
 
 A position file in `search/positions/` is the free-text document `signal_scan` embeds and
 scores every incoming item against. Write one the way you would write a profile — fluent,
@@ -121,7 +121,8 @@ All three ruled-out paths now sit at the bottom. Both priority targets sit at th
 RAG is the regression: it is mentioned once, in passing, and never becomes the centroid. The
 proper fix is a second position file rather than more words in this one — which is the
 "multiple personas, not one vector" idea already written in
-`../search/discovery_mining_ideas.md` §5.
+[discovery_mining_ideas.md](../search/discovery_mining_ideas.md), in its section on multiple
+personas.
 
 ---
 
@@ -189,7 +190,7 @@ takes minutes, and here it overturned a document that read perfectly well.
 
 # A second session
 
-*2026-10-01. Five edits, each scored before the next was made. The anchor began the evening
+*01/10/2026. Five edits, each scored before the next was made. The anchor began the evening
 ranking at chance and ended it one pair short of clean.*
 
 ```
@@ -291,7 +292,7 @@ in a profile and a cost in a query.
 One inversion remains: `software-architect` at 0.649, eight thousandths below the research control.
 That gap is near the resolution of this probe set, because the control is deliberately adjacent —
 it shares evaluation rigour with what is actually wanted, which is why it barely moved all evening.
-Closing it by making the anchor less accurate would be the wrong trade. The honest next moves are
+Closing it by making the anchor less accurate would be the wrong trade. The moves left are
 outside the anchor: a second position file for the architecture family, or an `ml-engineering` probe
 labelled `want: true` placed deliberately close to the research control, to measure whether the
 distinction between wanting ML engineering and not wanting ML research is expressible in this space
@@ -301,7 +302,7 @@ at all.
 
 # What the method cannot see
 
-*2026-10-07. Two probes added to test a dimension the first eight ignored, and the result is a
+*07/10/2026. Two probes added to test a dimension the first eight ignored, and the result is a
 negative one worth more than a fix.*
 
 The eight original probes test **what the work is**. None of them tests **who is around while it is

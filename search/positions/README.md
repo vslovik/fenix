@@ -35,9 +35,9 @@ note: >
 ---
 ```
 
-Tags do not affect scoring — they are labels carried into `../signals_log.md` so a
+Tags do not affect scoring — they are labels carried into [signals_log.md](../signals_log.md) so a
 multi-position run stays readable. Not a fixed taxonomy; use whatever is meaningful.
 
 ## Current files
 
-- `target_role.md` — AI, agentic and architecture roles (tags: job-search, ai-initiative)
+- [target_role.md](target_role.md) — AI, agentic and architecture roles (tags: job-search, ai-initiative)

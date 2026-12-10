@@ -129,7 +129,7 @@ def scan() -> None:
 def append_to_log(entries: list[dict], positions: dict) -> None:
     from datetime import datetime, timezone
 
-    lines = [f"\n## Scan — {datetime.now(timezone.utc).isoformat(timespec='minutes')}",
+    lines = [f"\n## Scan — {datetime.now(timezone.utc).strftime('%d/%m/%Y %H:%M UTC')}",
              f"({len(entries)} new item(s) this run)\n"]
     for pname, pdata in positions.items():
         tag_str = f" ({', '.join(pdata['tags'])})" if pdata["tags"] else ""

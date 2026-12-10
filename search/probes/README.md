@@ -5,7 +5,7 @@ matches. `fenix score` embeds every position, embeds every probe, and prints the
 
 **The unwanted probes are the point.** An edit that raises the wanted scores *and* the unwanted
 ones has changed the anchor's verbosity, not its aim — and without a control every edit looks
-like an improvement. See `../../lessons/embedding-anchors.md`, where a well-written anchor turned
+like an improvement. See [embedding-anchors.md](../../lessons/embedding-anchors.md), where a well-written anchor turned
 out to rank two of its three explicitly-rejected paths above three of the roles it was written to
 find.
 
@@ -54,6 +54,6 @@ document).
 | `java-spring-backend` | **control** | Ruled out. The segment the 2022 move was out of. |
 | `fullstack-javascript` | **control** | Ruled out. Demonstrable skill, wrong direction. |
 
-These were rewritten on 2026-09-05 and are **not** the exact texts behind the numbers in the
+These were rewritten on 05/09/2026 and are **not** the exact texts behind the numbers in the
 lesson, so absolute scores will differ from the ones printed there. That does not matter: what is
 comparable is one run against the next, on the same probe set.

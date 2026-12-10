@@ -1,6 +1,6 @@
 # Discovery Pipeline — How It Works, and the Chaining Question
 
-Written 2026-08-15 so this is documented before manual experiments start, not just in chat
+Written 15/08/2026 so this is documented before manual experiments start, not just in chat
 history. Covers: what's built, what today's relevance-feedback experiment proved, and a direct
 answer to "should this be a chained, multi-step pipeline with early stopping."
 
@@ -8,15 +8,15 @@ answer to "should this be a chained, multi-step pipeline with early stopping."
 
 **`positions/*.md`** — free-text descriptions of a role to match against (your own target
 role, later maybe a team-recruiting need). Optional `tags:` frontmatter. Any file here is
-picked up automatically, no code changes needed. See `positions/README.md`.
+picked up automatically, no code changes needed. See [positions/README.md](positions/README.md).
 
 **`sources.yaml`** — RSS feed sources to scan. `status: active/blocked/manual`, always with a
 reason if not active — a failure is information to react to, not a thing to hide.
 
 **`../src/fenix/signal_scan.py`** — the recurring loop. Fetches new items from active sources,
 embeds each (local Ollama, `nomic-embed-text`), scores by cosine similarity against every
-position vector, appends a ranked leaderboard per position to `signals_log.md`. Dedupes so
-each item is only ever scored once (see `README.md` for the reset command when you want to
+position vector, appends a ranked leaderboard per position to [signals_log.md](signals_log.md). Dedupes so
+each item is only ever scored once (see [README.md](../README.md) for the reset command when you want to
 rescore the same batch, e.g. after editing a position file). **Run manually — no cron.**
 
 **`../src/fenix/source_similarity.py`** — a one-off discovery utility, not part of the recurring
@@ -42,7 +42,7 @@ search on the new sites → repeat 2–3 times with early stopping? Direct answe
 right, but it can't be a plain deterministic script the way `signal_scan.py` is, and I wouldn't
 build the automated version yet.**
 
-**Why it can't be pure script, honestly:** step 2 (site search from a matched signal) needed a
+**Why it can't be a pure script:** step 2 (site search from a matched signal) needed a
 real web search — `source_similarity.py` can *score* candidates once it has URLs, but it can't
 *generate* candidate URLs from nothing. Today that step was me, an agent, running WebSearch and
 judgment-filtering results (dropping arXiv papers, an academic site with no feed, checking RSS
@@ -65,7 +65,7 @@ and worth noting it would double as another instance of demo spec #1 (a real too
 agent: plan → search → score → decide whether to continue), alongside the
 monitoraggio-normativo/pacioli tandem. Not building that agent loop today.
 
-## Current source set (2026-08-15)
+## Current source set (15/08/2026)
 
 Active: Latent Space, ThursdAI, Simon Willison's Newsletter, Coding with Intelligence,
 Interconnects AI, Turing Post (the five added ones scored ≥0.70 similarity to Latent Space's

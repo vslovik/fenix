@@ -1,5 +1,5 @@
 
-## Scan — 2026-08-15T07:38+00:00
+## Scan — 15/08/2026 07:38 UTC
 
 ### Latent Space
 
@@ -25,7 +25,7 @@
 - [[AINews] Claude Opus 5: Fable-level performance at Opus price (half Fable)](https://www.latent.space/p/ainews-claude-opus-5-fable-level) — Sat, 25 Jul 2026 07:25:38 GMT
 
 
-## Scan — 2026-08-15T07:57+00:00
+## Scan — 15/08/2026 07:57 UTC
 (20 new item(s), ranked by similarity to fancy_position.md)
 
 - **0.657** [Ontologies Are So Back: Why AI Agents Are Reviving the Semantic Web](https://www.latent.space/p/ontologies-agentic-systems) — Latent Space, Thu, 30 Jul 2026 11:17:55 GMT
@@ -50,7 +50,7 @@
 - **0.364** [[AINews] Gemini 3.7 Flash brings GDM back to the forefront](https://www.latent.space/p/ainews-gemini-37-flash-brings-gdm) — Latent Space, Fri, 14 Aug 2026 05:30:39 GMT
 
 
-## Scan — 2026-08-15T10:46+00:00
+## Scan — 15/08/2026 10:46 UTC
 (20 new item(s) this run)
 
 ### my_target_role (job-search, ai-initiative)
@@ -77,7 +77,7 @@
 - **0.364** [[AINews] Gemini 3.7 Flash brings GDM back to the forefront](https://www.latent.space/p/ainews-gemini-37-flash-brings-gdm) — Latent Space, Fri, 14 Aug 2026 05:30:39 GMT
 
 
-## Scan — 2026-08-15T10:59+00:00
+## Scan — 15/08/2026 10:59 UTC
 (20 new item(s) this run)
 
 ### my_target_role (job-search, ai-initiative)
@@ -104,7 +104,7 @@
 - **0.364** [[AINews] Gemini 3.7 Flash brings GDM back to the forefront](https://www.latent.space/p/ainews-gemini-37-flash-brings-gdm) — Latent Space, Fri, 14 Aug 2026 05:30:39 GMT
 
 
-## Scan — 2026-08-15T11:03+00:00
+## Scan — 15/08/2026 11:03 UTC
 (20 new item(s) this run)
 
 ### my_target_role (job-search, ai-initiative)
@@ -131,7 +131,7 @@
 - **0.364** [[AINews] Gemini 3.7 Flash brings GDM back to the forefront](https://www.latent.space/p/ainews-gemini-37-flash-brings-gdm) — Latent Space, Fri, 14 Aug 2026 05:30:39 GMT
 
 
-## Scan — 2026-08-15T11:22+00:00
+## Scan — 15/08/2026 11:22 UTC
 (100 new item(s) this run)
 
 ### my_target_role (job-search, ai-initiative)
@@ -238,7 +238,7 @@
 - **0.334** [GPT 5.5, ChatGPT Images 2.0, Qwen3.6-27B](https://simonw.substack.com/p/gpt-55-chatgpt-images-20-qwen36-27b) — Simon Willison's Newsletter, Fri, 24 Apr 2026 04:03:22 GMT
 
 
-## Scan — 2026-09-05T06:09+00:00
+## Scan — 05/09/2026 06:09 UTC
 (30 new item(s) this run)
 
 ### target_role (job-search, ai-initiative)
@@ -275,7 +275,7 @@
 - **0.360** [Understanding ChatGPT Work](https://simonw.substack.com/p/understanding-chatgpt-work) — Simon Willison's Newsletter, Mon, 31 Aug 2026 04:24:21 GMT
 
 
-## Scan — 2026-10-01T16:21+00:00
+## Scan — 01/10/2026 16:21 UTC
 (37 new item(s) this run)
 
 ### target_role (job-search, ai-initiative)
@@ -321,7 +321,7 @@
 - **0.320** [[AINews] not much happened today](https://www.latent.space/p/ainews-not-much-happened-today-612) — Latent Space, Fri, 18 Sep 2026 06:28:43 GMT
 
 
-## Scan — 2026-11-02T18:48+00:00
+## Scan — 02/11/2026 18:48 UTC
 (40 new item(s) this run)
 
 ### target_role (job-search, ai-initiative)
@@ -370,7 +370,7 @@
 - **0.317** [Meta shakes up the frontiers, open and closed](https://www.interconnects.ai/p/meta-shakes-up-the-frontiers-open) — Interconnects AI, Sat, 17 Oct 2026 14:06:54 GMT
 
 
-## Scan — 2026-12-01T18:42+00:00
+## Scan — 01/12/2026 18:42 UTC
 (35 new item(s) this run)
 
 ### target_role (job-search, ai-initiative)

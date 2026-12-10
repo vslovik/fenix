@@ -1,3 +1,4 @@
+<!-- Project: software -->
 # fenix
 
 A local, no-API-key tool for reading the state of a market — and then asking it questions.
@@ -75,7 +76,7 @@ that always answers is indistinguishable from one that is making things up.
 ## Positions
 
 A position is a plain `.md` file in `search/positions/` describing, in your own words, what
-you're looking for — not a title, a paragraph. Format in `search/positions/README.md`.
+you're looking for — not a title, a paragraph. Format in [search/positions/README.md](search/positions/README.md).
 
 Any number can coexist: each scan scores every item against every position, so one run reads
 the market from several angles at once — a role you want, a role you're hiring for, a
