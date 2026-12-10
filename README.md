@@ -48,6 +48,19 @@ fenix reindex                             # rebuild vectors after changing model
 (embeddings) and `qwen2.5:7b` (generation). Both models are configurable in
 `src/fenix/embedding.py`.
 
+## Requirements
+
+Measured on a laptop with 16 GB of memory and 8 processors, no GPU, with a corpus of 135
+articles (2,262 chunks).
+
+- **Disk:** under 6 GB, almost all of it the two Ollama models (4.7 GB for generation, 274 MB
+  for embeddings). The corpus database and the Python environment take under 100 MB.
+- **Memory:** under 6 GB at peak, set by `fenix ask`, which loads the 7B generation model
+  (5.1 GB) beside the embedding model. Every other command stays under 1 GB.
+- **Time:** under 30 minutes for the heaviest step, `fenix reindex`, which re-embeds the whole
+  corpus (22 minutes measured). A scan takes under a minute, an answer under 5 minutes, and
+  `ingest` grows with the number of new articles: 5 minutes for 17.
+
 ## How the retrieval works
 
 **Corpus.** `ingest` follows each feed link and extracts the article body with `trafilatura`,

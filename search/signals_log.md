@@ -413,3 +413,36 @@
 - **0.386** [Running the full server-side Datasette Python app in the browser with service workers and Pyodide](https://simonw.substack.com/p/running-the-full-server-side-datasette) — Simon Willison's Newsletter, Tue, 17 Nov 2026 23:20:57 GMT
 - **0.375** [[AINews] Riemann Hypothesis proved...twice independently](https://latent.space/p/ainews-riemann-hypothesis-proved-twice-independently/) — Latent Space, Sat, 21 Nov 2026 05:02:13 GMT
 
+
+## Scan — 10/12/2026 18:47 UTC
+(24 new item(s) this run)
+
+### target_role (job-search, ai-initiative)
+
+`83df6ed9` · nomic-embed-text · 2,008 chars · max 0.697 · median 0.566 · min 0.416
+
+- **0.697** [Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt](https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/) — Latent Space, Fri, 04 Dec 2026 18:24:42 GMT
+- **0.686** [Weekly Digest: Can We Trust AI Proofs, Build Better Agents, and Afford Expertise?](https://turingpost.substack.com/p/weekly-digest-can-we-trust-ai-proofs) — Turing Post, Thu, 03 Dec 2026 01:12:12 GMT
+- **0.615** [⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify](https://latent.space/p/apify/) — Latent Space, Tue, 08 Dec 2026 16:00:00 GMT
+- **0.615** [The Case for AI Systems Engineering](https://latent.space/p/aisys/) — Latent Space, Sun, 06 Dec 2026 21:52:58 GMT
+- **0.614** [[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews](https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/) — Latent Space, Thu, 10 Dec 2026 04:44:23 GMT
+- **0.612** [RSI's human factors](https://www.interconnects.ai/p/rsis-human-factors) — Interconnects AI, Mon, 07 Dec 2026 22:01:39 GMT
+- **0.596** [🔬 Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant](https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/) — Latent Space, Thu, 03 Dec 2026 02:15:24 GMT
+- **0.594** [How Web Time Travel Helps Post-Train Models in Forecasting](https://latent.space/p/time-travel/) — Latent Space, Tue, 08 Dec 2026 15:00:00 GMT
+- **0.582** [How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero](https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/) — Latent Space, Tue, 01 Dec 2026 20:18:12 GMT
+- **0.575** [Code-driven AI illustrations are more useful than images from dedicated image models](https://simonw.substack.com/p/code-driven-ai-illustrations-are) — Simon Willison's Newsletter, Wed, 02 Dec 2026 01:04:51 GMT
+- **0.572** [Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly](https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/) — Latent Space, Fri, 04 Dec 2026 19:48:56 GMT
+- **0.568** [NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026](https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/) — Latent Space, Sun, 06 Dec 2026 05:37:01 GMT
+- **0.566** [Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI](https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/) — Latent Space, Fri, 04 Dec 2026 04:16:07 GMT
+- **0.556** [🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs](https://latent.space/p/multiply/) — Latent Space, Mon, 07 Dec 2026 22:44:03 GMT
+- **0.537** [[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot!](https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/) — Latent Space, Fri, 04 Dec 2026 04:47:10 GMT
+- **0.512** [Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double](https://latent.space/p/decision-models-security/) — Latent Space, Thu, 10 Dec 2026 14:00:00 GMT
+- **0.502** [NSA + 9 tech giants go post-quantum, Amazon's 1.1T Ergo, MiniMax's 2.74T M4 & Anthropic's 6-week training delay | ThursdAI Dec 3](https://sub.thursdai.news/p/nsa-9-tech-giants-urge-post-quantum) — ThursdAI, Fri, 04 Dec 2026 00:56:53 GMT
+- **0.493** [[AINews] Top 100 Papers of 2026 and  NeurIPS 2026 field report](https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/) — Latent Space, Tue, 08 Dec 2026 04:26:52 GMT
+- **0.480** [[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.](https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/) — Latent Space, Sat, 05 Dec 2026 02:53:58 GMT
+- **0.463** [[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now](https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/) — Latent Space, Thu, 03 Dec 2026 06:03:43 GMT
+- **0.463** [Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions](https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model) — Interconnects AI, Wed, 02 Dec 2026 19:56:47 GMT
+- **0.457** [A web app for running live transcription through Cohere Transcribe 2](https://simonw.substack.com/p/a-web-app-for-running-live-transcription) — Simon Willison's Newsletter, Wed, 09 Dec 2026 04:13:45 GMT
+- **0.444** [[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/) — Latent Space, Wed, 02 Dec 2026 00:02:51 GMT
+- **0.416** [[AINews] Nano Banana 3: Editability is All You Need](https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/) — Latent Space, Wed, 09 Dec 2026 12:07:44 GMT
+
