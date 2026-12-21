@@ -40,3 +40,118 @@ Fenix has four components:
   feeds have published, citing the passages behind each claim;
 - the instruments, which measure whether the items the scan puts first for a position are the
   ones the reader wanted when writing it.
+
+## Positions
+
+A position is a text file in `search/positions/`, one file per description. Everything in the
+file below its header is turned into a single vector, and every item is ranked by how close its
+own vector's direction is to that one. The header, a block at the top of the file, holds what
+must stay out of the vector: tags that label the position in the scan's results, and notes about
+the description. A note written in the body would be embedded with the description and pull the
+vector towards itself. How to write a file is set out in
+[search/positions/README.md](search/positions/README.md).
+
+A short position, with its header:
+
+```
+---
+tags: [job-search]
+note: this line is kept out of the vector
+---
+Information about agent roles: designing how agents call tools,
+and measuring whether their answers hold up.
+```
+
+Any number of positions can sit side by side, and the scan ranks every new item against each of
+them, so one run reads the stream from several angles at once: a role wanted, a role to fill, a
+tool being watched. Fenix makes no difference between them; each is a description, and each gets
+its own ranking.
+
+One rule for writing a position follows from how embeddings work: a position states only what is
+wanted, since a negation pulls the vector towards what it rejects, as the section on similarity
+shows.
+
+## The scan
+
+The reader keeps the list of feeds to follow in `search/sources.yaml`:
+
+```yaml
+- name: "Latent Space"
+  url: "https://www.latent.space/feed"
+  status: active
+- name: "r/LLMDevs"
+  url: "https://www.reddit.com/r/LLMDevs/new/.rss"
+  status: blocked
+  note: "Reddit refuses requests from programs; needs an authenticated client."
+- name: "MLOps Community Slack"
+  url: "https://mlops.community/"
+  status: manual
+  note: "No public feed. Check by hand."
+```
+
+Each entry gives a feed's name, its address and its status. An active feed is read on every scan.
+A feed known to fail is kept with the reason, so that it is not retried blindly. A source that
+publishes no feed is kept to be checked by hand, so that it is not forgotten. The list holds what
+the reader has chosen to follow, and changes as sources prove worth reading or not.
+
+Each scan reads the active feeds and keeps only the items it has not seen before, recording the
+ones it reads so that the next scan starts where this one stopped. For each new item it embeds the
+title and the summary the feed carries, not the full article, and compares the item's vector with
+every position's. It then writes to [search/signals_log.md](search/signals_log.md), for each
+position, the new items ranked from the closest to the furthest, each with its score: the cosine
+similarity of the two vectors, a number up to 1, higher for a closer direction.
+
+Before each position's results, the scan writes one line that records what produced them:
+
+```
+`<hash>` · <embedding model> · <length> chars · max <score> · median <score> · min <score>
+```
+
+The hash is computed from the position's text as embedded, with its header removed, so a change of
+a single word gives a new hash. Without it, a score that moved between two scans could mean that
+the stream changed or that the position was edited, and the log could not tell which. The model's
+name does the same for a change of model. The highest, middle and lowest scores record each scan's
+range, so that a series exists when one is needed; none of it can be added to past scans, which is
+why every scan writes it.
+
+## The answering
+
+A question such as *"What changed in agent tooling this month?"* cannot be answered from titles
+and two-line summaries, so Fenix keeps the full text of what the feeds publish, in a store called
+the corpus. When the reader runs an ingest, Fenix follows each new item's link, downloads the page,
+and keeps only the article's own text, without the menus, advertisements and comments around it.
+The corpus holds every article the active feeds have published since the first ingest, whatever
+the scan ranked them.
+
+Each article is cut into passages of a few paragraphs, because a question is usually answered by
+one part of an article, and a single vector for a whole article blurs its parts together. The cuts
+fall between paragraphs, and neighbouring passages overlap by a sentence or two, so that a sentence
+near a cut can be found from either side. A paragraph too long for one passage is cut between
+sentences, and a short remainder is joined to its neighbour. Each passage is turned into a vector,
+as items and positions are, and stored beside its text.
+
+To answer a question, Fenix turns it into a vector and takes the passages whose vectors lie closest
+to it, a configured number of them. It numbers them and gives them to a generation model, a
+language model that writes text, as the only material it may use. The model is told to cite each
+claim with the number of the passage it came from, and to say so when the passages do not answer
+the question. That last instruction is the point: a system that always answers cannot be told
+apart from one that invents, and a citation lets the reader check a claim against its source
+rather than trust it.
+
+## The instruments
+
+A position is prose, but it behaves like a setting of the system: a word changed in it changes
+what the scan puts first, and it is edited by taste, not by measurement. Without an instrument,
+every edit seems to work, because the reader judges it by the items they hoped to see. Fenix has
+two instruments, which answer different questions: whether a position is aimed where its writer
+means, and whether the scan's order agrees with the reader's own judgement.
+
+The first, `fenix score`, measures whether a position is aimed where its writer means. It compares
+the position with a set of sample postings in `search/probes/`, each written for the purpose and
+labelled as wanted or not: a posting for agent engineering is wanted, one for a Java backend is
+not. It reports how far apart the two groups score on average; the margin, the lowest wanted score
+minus the highest unwanted one, which says whether any threshold could separate them; and the pairs
+in the wrong order. Each run is compared with the previous one, since an edit to a position can
+only be judged as a before and after. The unwanted postings are what make the comparison mean
+something: an edit that raises the wanted scores and the unwanted ones alike has changed the
+position's length or wording, not its aim.
