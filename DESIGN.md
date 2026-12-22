@@ -4,18 +4,18 @@ Anyone following a market, whether for the roles a field offers or the tools it 
 more than they can read: newsletters, blogs, monthly threads. Most of them publish a feed, a list
 of their latest items that a program can read, each with a title, a summary of a line or two and
 a link to the full text; the newsletter Latent Space, on AI engineering, publishes one. Fenix
-does two things with that stream. It ranks each new item against a description the reader writes
+does two things with that stream. It ranks each new item against a description the user writes
 in prose, called a *position*, such as *"Information about agent roles"*, so the closest matches
-come first. And it keeps the full text of everything the feeds publish, so that the reader can
+come first. And it keeps the full text of everything the feeds publish, so that the user can
 ask questions about it, such as *"What changed in agent tooling this month?"*, whatever the
 positions say, and get answers that cite the passage behind each claim.
 
 ## Similarity rather than keywords
 
 There are two ways to pick the items worth reading out of a stream. A keyword filter keeps the
-items that contain words the reader chose in advance, and misses every item that describes the
+items that contain words the user chose in advance, and misses every item that describes the
 same thing in other words; the items worth finding rarely use the words a job title suggests. A
-similarity score turns each item and the reader's description into vectors, lists of numbers an
+similarity score turns each item and the user's description into vectors, lists of numbers an
 embedding model produces so that texts with similar meanings point in similar directions, and
 ranks the items by how close their direction is to the description's. The description can then
 be a paragraph of prose rather than a title someone has already invented. For example, a keyword
@@ -34,12 +34,12 @@ Fenix has four components:
 
 - the positions: descriptions in prose that act as search queries, against which the stream is
   ranked;
-- the scan, which reads the feeds the reader follows and ranks each new item against every
+- the scan, which reads the feeds the user follows and ranks each new item against every
   position;
-- the answering, which takes a question the reader asks and answers it from the full text the
+- the answering, which takes a question the user asks and answers it from the full text the
   feeds have published, citing the passages behind each claim;
 - the instruments, which measure whether the items the scan puts first for a position are the
-  ones the reader wanted when writing it.
+  ones the user wanted when writing it.
 
 ## Positions
 
@@ -73,7 +73,7 @@ shows.
 
 ## The scan
 
-The reader keeps the list of feeds to follow in `search/sources.yaml`:
+The user keeps the list of feeds to follow in `search/sources.yaml`:
 
 ```yaml
 - name: "Latent Space"
@@ -92,7 +92,7 @@ The reader keeps the list of feeds to follow in `search/sources.yaml`:
 Each entry gives a feed's name, its address and its status. An active feed is read on every scan.
 A feed known to fail is kept with the reason, so that it is not retried blindly. A source that
 publishes no feed is kept to be checked by hand, so that it is not forgotten. The list holds what
-the reader has chosen to follow, and changes as sources prove worth reading or not.
+the user has chosen to follow, and changes as sources prove worth reading or not.
 
 Each scan reads the active feeds and keeps only the items it has not seen before, recording the
 ones it reads so that the next scan starts where this one stopped. For each new item it embeds the
@@ -118,7 +118,7 @@ why every scan writes it.
 
 A question such as *"What changed in agent tooling this month?"* cannot be answered from titles
 and two-line summaries, so Fenix keeps the full text of what the feeds publish, in a store called
-the corpus. When the reader runs an ingest, Fenix follows each new item's link, downloads the page,
+the corpus. When the user runs an ingest, Fenix follows each new item's link, downloads the page,
 and keeps only the article's own text, without the menus, advertisements and comments around it.
 The corpus holds every article the active feeds have published since the first ingest, whatever
 the scan ranked them.
@@ -135,7 +135,7 @@ to it, a configured number of them. It numbers them and gives them to a generati
 language model that writes text, as the only material it may use. The model is told to cite each
 claim with the number of the passage it came from, and to say so when the passages do not answer
 the question. That last instruction is the point: a system that always answers cannot be told
-apart from one that invents, and a citation lets the reader check a claim against its source
+apart from one that invents, and a citation lets the user check a claim against its source
 rather than trust it.
 
 ## The instruments
@@ -168,11 +168,63 @@ next run reports its results beside the baseline's, so an edit is judged as a be
 The unwanted postings are what make the comparison mean something: an edit that raises the wanted
 scores and the unwanted ones alike has changed the position's length or wording, not its aim.
 
-The second, `fenix rate`, measures whether the scan's order agrees with the reader. It shows the
-items of the last scan one at a time, with their scores hidden and their order shuffled, and the
-reader rates each: on target, borderline, or off target. The scores are hidden and the order
-shuffled because a reader who can see the ranker's answer tends to agree with it, and the ratings
-would then measure nothing independent of the scan. It then sets the ratings beside the scan's
-order and reports, for the top five and the top ten, how many of the items rated on target the
-scan placed there, out of as many as could fit. The ratings are kept in `search/ratings.md`, the
-only record in Fenix of what the reader actually wanted.
+`fenix rate` reads the last scan from [search/signals_log.md](search/signals_log.md) and shows its
+items to the user one at a time, with the scores hidden and the order shuffled; the user rates each
+as on target, borderline or off target. The scores are hidden and the order shuffled because a user
+who can see the ranker's answer tends to agree with it, and the ratings would then measure nothing
+independent of the scan. It then sets the ratings beside the scan's order and reports, for the top
+five and the top ten, how many of the items rated on target the scan placed there, out of as many
+as could fit. The ratings are kept in `search/ratings.md`, the only record in Fenix of what the
+user actually wanted.
+
+## Running the commands
+
+Each command starts, does its work and ends, and keeps in the project's files what the next run
+needs: the scan records the items it has seen, and the ingest skips the articles already in the
+corpus. So `fenix scan` and `fenix ingest` can be started by hand or by a scheduler, such as cron,
+a program that starts commands at set times. `fenix rate` and `fenix ask` wait for the user, so they
+are run by hand. Fenix itself schedules nothing.
+
+## Tools
+
+Each tool below was chosen among alternatives that would also work; the reasons are given beside
+each. Two reasons recur. The tools run on an ordinary laptop, with 16 GB of memory and no GPU, a
+graphics processor that speeds up models. And they cost nothing per call, so a scan or a question
+costs nothing however often it runs.
+
+**Ollama** serves both models. The alternatives are a paid model service, which charges per call
+and needs an account and a key, or loading the models directly into Fenix's Python process, which
+ties Fenix to one way of running them. Ollama runs the models as a separate service that Fenix
+calls over HTTP, so the same calls work whether it runs on the user's machine or on a server.
+
+**`nomic-embed-text`** turns texts into vectors. The alternatives are larger embedding models, such
+as `mxbai-embed-large` or the BGE family, or a paid embedding service. It was chosen because it is
+small and fast on a processor without a GPU, so a scan embeds every new item in seconds and the
+corpus can be embedded again in one sitting, while its vectors separate the items well enough for
+the instruments to measure.
+
+**`qwen2.5:7b`** writes the answers. The alternatives are other open models of a similar size, such
+as Llama 3.1 8B or Mistral 7B, or a larger model through a paid service. It was chosen because it
+fits in the memory of an ordinary laptop beside the embedding model and costs nothing per call. It
+is told to cite its sources, as the section on answering sets out.
+
+**sqlite-vec** stores the passages and their vectors. It is an extension of SQLite, a database kept
+in a single file, with no server to run. The alternatives are plain Python lists, which hold
+nothing between runs; a vector library such as FAISS, which keeps the vectors apart from the texts
+they belong to; or a database server, such as PostgreSQL with pgvector, which has to be installed
+and kept running. sqlite-vec is the smallest store that keeps passages and vectors in one place
+that can be queried. Vectors are compared by cosine distance, which measures the angle between
+them, rather than the extension's default, Euclidean distance, the straight-line distance between
+their ends: `nomic-embed-text` does not return vectors of equal length, so Euclidean distance would
+rank a passage partly by its vector's length rather than its direction. SQLite accepts one writer
+at a time, which suits one copy of Fenix; several copies writing at once, as in a deployment with
+many containers, would need a database server.
+
+**`trafilatura`** extracts an article's text from its web page, keeping the main text and dropping
+menus, advertisements and comments. The alternatives are similar libraries, such as
+`readability-lxml` or `newspaper3k`, or rules written by hand for each site, which break whenever a
+site changes its layout. It was chosen as a maintained library that handles most news and blog
+pages without rules for each site.
+
+**`feedparser`** reads the feeds. It is the usual Python library for them, and reads the common
+feed formats alike, so a new feed needs only its address in the list.
