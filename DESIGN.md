@@ -141,17 +141,38 @@ rather than trust it.
 ## The instruments
 
 A position is prose, but it behaves like a setting of the system: a word changed in it changes
-what the scan puts first, and it is edited by taste, not by measurement. Without an instrument,
-every edit seems to work, because the reader judges it by the items they hoped to see. Fenix has
-two instruments, which answer different questions: whether a position is aimed where its writer
-means, and whether the scan's order agrees with the reader's own judgement.
+what the scan puts first. A first draft rarely ranks items the way its writer means, so the user
+edits it, runs it again and compares, as with any setting tuned by trial. Without a measurement,
+every edit seems to work, because the user judges it by the items they hoped to see. Fenix
+measures each edit with three commands, used in this order:
 
-The first, `fenix score`, measures whether a position is aimed where its writer means. It compares
-the position with a set of sample postings in `search/probes/`, each written for the purpose and
-labelled as wanted or not: a posting for agent engineering is wanted, one for a Java backend is
-not. It reports how far apart the two groups score on average; the margin, the lowest wanted score
-minus the highest unwanted one, which says whether any threshold could separate them; and the pairs
-in the wrong order. Each run is compared with the previous one, since an edit to a position can
-only be judged as a before and after. The unwanted postings are what make the comparison mean
-something: an edit that raises the wanted scores and the unwanted ones alike has changed the
-position's length or wording, not its aim.
+- `fenix score`, run right after each edit, ranks a set of sample postings against the position.
+  The user chooses these postings once, from any job board, and marks each as wanted or not, so
+  the command shows at once whether the wanted ones come first.
+- `fenix scan`, described above, ranks the new articles from the feeds against the position.
+- `fenix rate` shows the user those articles without their scores, takes the user's rating of
+  each, and compares the ratings with the scan's order.
+
+The two instruments test the same position on two different sets of texts: `fenix score` on the
+sample postings, `fenix rate` on the articles of the last scan. Postings and articles use
+different words, so a position that ranks the wanted postings above the unwanted ones can still
+rank articles badly.
+
+`fenix score` reads the sample postings from `search/probes/`, one file each, with the user's mark
+in its header. For example, a posting titled *"AI agent engineering"* may be marked wanted, and one
+titled *"Java Spring backend"* unwanted. It reports how far apart the two groups score on average;
+the margin, the lowest wanted score minus the highest unwanted one, which says whether any
+threshold could separate them; and the pairs in the wrong order, a wanted posting ranked below an
+unwanted one. Each run saves its results as the baseline, in `.state/score_baseline.json`, and the
+next run reports its results beside the baseline's, so an edit is judged as a before and after.
+The unwanted postings are what make the comparison mean something: an edit that raises the wanted
+scores and the unwanted ones alike has changed the position's length or wording, not its aim.
+
+The second, `fenix rate`, measures whether the scan's order agrees with the reader. It shows the
+items of the last scan one at a time, with their scores hidden and their order shuffled, and the
+reader rates each: on target, borderline, or off target. The scores are hidden and the order
+shuffled because a reader who can see the ranker's answer tends to agree with it, and the ratings
+would then measure nothing independent of the scan. It then sets the ratings beside the scan's
+order and reports, for the top five and the top ten, how many of the items rated on target the
+scan placed there, out of as many as could fit. The ratings are kept in `search/ratings.md`, the
+only record in Fenix of what the reader actually wanted.
