@@ -30,7 +30,7 @@ it cannot push them down either.
 
 ## Components
 
-Fenix has four components:
+Fenix has five components:
 
 - the positions: descriptions in prose that act as search queries, against which the stream is
   ranked;
@@ -40,6 +40,8 @@ Fenix has four components:
   feeds have published, citing the passages behind each claim;
 - the instruments, which measure whether the items the scan puts first for a position are the
   ones the user wanted when writing it.
+- the posts selector, which picks from a thread the posts that meet the user's conditions and
+  match a position, and drafts a reply to each for the user to approve and send.
 
 ## Positions
 
@@ -176,6 +178,57 @@ independent of the scan. It then sets the ratings beside the scan's order and re
 five and the top ten, how many of the items rated on target the scan placed there, out of as many
 as could fit. The ratings are kept in `search/ratings.md`, the only record in Fenix of what the
 user actually wanted.
+
+## The posts selector
+
+Some sources publish posts written to be answered: a forum's monthly thread where companies post
+their openings, another where people post that they are available, a community's channel for jobs.
+A user looking for work reads the openings to answer companies directly, with no agency in between;
+a user who is hiring reads the availability posts. Such a thread can hold hundreds of posts, most of
+which fail a condition the user cannot give up, such as remote work or a pay range, and every post
+that remains needs a reply written for it.
+
+There are three ways to pick the posts worth answering. Ranking every post by similarity to a
+position finds the posts about the right work, but cannot apply a condition: as the section on
+similarity shows, a post that says *"remote: no"* lies as close to a position asking for remote
+work as one that says *"remote: yes"*. Asking a language model to judge each post against the
+conditions reads the conditions, but is slow on a laptop when a thread holds hundreds of posts, and
+its judgement cannot be tested the way a rule can, so a post wrongly dropped goes unnoticed. Rules
+written in code, such as "the post names remote work open to Europe", apply a condition the same
+way every time and can be tested, but cannot tell which of the posts that pass are about the work
+the user wants.
+
+The posts selector combines the two that can be tested, in order. First, rules in code drop every
+post that fails a condition the user set; then the posts that remain are ranked by similarity to a
+position, as the scan ranks articles. The rules decide what is possible and the ranking decides
+what is wanted, so neither has to do the other's work. A language model writes only the drafts, the
+one step whose result the user reads in full before anything is sent.
+
+The conditions are the user's own settings, of three kinds: where the work can be done, the form of
+engagement, and the pay. Each is applied by a rule that reads what the post states about it,
+usually in its first line, where posts in such threads put the essentials. A post that does not
+state a term is neither passed nor dropped by default: what happens to it is a setting too, since a
+missing pay range means one thing in one market and another elsewhere. The rules are written in
+code and tested; the values they compare with are not, so another user, or the same user in another
+search, changes the settings and not the code.
+
+For each of the posts ranked highest, a language model drafts a reply from two texts only: the
+post, and a description the user writes of themselves, such as the profile they publish. The model
+may claim nothing the description does not say, and each draft quotes the part of the post it
+answers, so the user can check both against their sources. Drafts are written to a private place
+the user names, outside the repository, a folder on their own machine or private storage in a
+deployment, since they carry the user's own correspondence. The user approves, edits or rejects
+each one, and sends it themselves; Fenix sends nothing. Each decision is recorded beside its draft,
+and the decisions show, over time, how many of the posts the selector ranked first the user chose
+to answer.
+
+Each kind of source is read by its own adapter, a small piece of code that fetches a thread and
+returns each post as a first line and a body; the conditions, the ranking and the drafts see only
+that, so they work the same on every source. The threads to read are listed in
+`search/sources.yaml`, beside the feeds. The first adapter reads Hacker News, a news site for
+software developers, through its public search service, and finds each month's thread by itself,
+so the list needs no change from one month to the next. Reading the availability posts instead of
+the openings is the same work with the other thread and the user's other conditions.
 
 ## Running the commands
 
