@@ -41,7 +41,7 @@ Fenix has five components:
 - the instruments, which measure whether the items the scan puts first for a position are the
   ones the user wanted when writing it.
 - the posts selector, which picks from a thread the posts that meet the user's conditions and
-  match a position, and drafts a reply to each for the user to approve and send.
+  match a position, and shows how each asks to be answered.
 
 ## Positions
 
@@ -201,8 +201,7 @@ the user wants.
 The posts selector combines the two that can be tested, in order. First, rules in code drop every
 post that fails a condition the user set; then the posts that remain are ranked by similarity to a
 position, as the scan ranks articles. The rules decide what is possible and the ranking decides
-what is wanted, so neither has to do the other's work. A language model writes only the drafts, the
-one step whose result the user reads in full before anything is sent.
+what is wanted, so neither has to do the other's work.
 
 The conditions are the user's own settings, of three kinds: where the work can be done, the form of
 engagement, and the pay. Each is applied by a rule that reads what the post states about it,
@@ -212,18 +211,17 @@ missing pay range means one thing in one market and another elsewhere. The rules
 code and tested; the values they compare with are not, so another user, or the same user in another
 search, changes the settings and not the code.
 
-For each of the posts ranked highest, a language model drafts a reply from two texts only: the
-post, and a description the user writes of themselves, such as the profile they publish. The model
-may claim nothing the description does not say, and each draft quotes the part of the post it
-answers, so the user can check both against their sources. Drafts are written to a private place
-the user names, outside the repository, a folder on their own machine or private storage in a
-deployment, since they carry the user's own correspondence. The user approves, edits or rejects
-each one, and sends it themselves; Fenix sends nothing. Each decision is recorded beside its draft,
-and the decisions show, over time, how many of the posts the selector ranked first the user chose
-to answer.
+For each post ranked highest, rules read how the post asks to be answered: by email when it gives
+an address, through an application form when it links only to one, or by a comment under the post
+otherwise. An address is taken as the post writes it, never composed, so a reply cannot go to an
+address the post does not give. Each run is written to a private folder outside the repository,
+which the user sets in the untracked `.envrc.local`, or to private storage in a deployment, since
+the decisions recorded in it are the user's own. For each post it holds the channel, the full text
+and a line for the user's decision, and the decisions show, over time, how many of the posts the
+selector ranked first the user chose to answer.
 
 Each kind of source is read by its own adapter, a small piece of code that fetches a thread and
-returns each post as a first line and a body; the conditions, the ranking and the drafts see only
+returns each post as a first line and a body; the conditions, the ranking and the channels see only
 that, so they work the same on every source. The threads to read are listed in
 `search/sources.yaml`, beside the feeds. The first adapter reads Hacker News, a news site for
 software developers, through its public search service, and finds each month's thread by itself,

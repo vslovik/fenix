@@ -28,6 +28,8 @@ class Post:
 
 
 def _plain(fragment):
+    # HN shortens a long link's text with "..."; the full address is in the link's href.
+    fragment = re.sub(r'<a\s[^>]*href="([^"]+)"[^>]*>.*?</a>', r"\1", fragment, flags=re.S)
     text = re.sub(r"<[^>]+>", "", fragment.replace("<p>", "\n\n"))
     return html.unescape(text).strip()
 

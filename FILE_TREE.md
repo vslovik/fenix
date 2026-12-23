@@ -4,6 +4,7 @@
 Drawn by `trees files` from the description each file carries: a module's docstring, a notebook's
 first markdown cell, a document's title.
 
+- `.envrc.local`
 - `.gitignore`
 - `.python-version`
 - [DESIGN.md](DESIGN.md) — Fenix design

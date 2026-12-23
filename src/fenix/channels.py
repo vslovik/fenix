@@ -45,5 +45,5 @@ def channel(post):
         return Channel("email", address)
     form = FORM_LINK.search(text)
     if form:
-        return Channel("form", form.group(0).rstrip(".,);"))
+        return Channel("form", form.group(0).rstrip(".,;)]}"))
     return Channel("comment", post.url)

@@ -86,3 +86,8 @@ def test_split_post_reads_hn_html():
     assert head == "Acme | Remote (EU) & UK"
     assert body == "We build agents.\n\nApply."
 
+
+def test_split_post_takes_the_full_address_of_a_shortened_link():
+    text = ('Acme<p>Apply: <a href="https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;acme&#x2F;531a3fe8">'
+            'https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;acme&#x2F;531...</a>')
+    assert split_post(text)[1] == "Apply: https://jobs.ashbyhq.com/acme/531a3fe8"
