@@ -7,7 +7,7 @@ Six commands:
     fenix ask "question"  answer from the corpus, citing the chunks used
     fenix score           score each position against the labelled probe postings
     fenix rate            rate the last scan by hand, and compare with the ranking
-    fenix posts           pick the posts of a thread that meet the conditions, and draft replies
+    fenix posts           pick the posts of a thread that meet the conditions, and how to answer each
 """
 
 import sys

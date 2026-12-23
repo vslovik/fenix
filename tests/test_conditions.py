@@ -85,3 +85,4 @@ def test_split_post_reads_hn_html():
     head, body = split_post("Acme | Remote (EU) &amp; UK<p>We build <i>agents</i>.<p>Apply.")
     assert head == "Acme | Remote (EU) & UK"
     assert body == "We build agents.\n\nApply."
+

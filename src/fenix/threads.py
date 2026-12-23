@@ -1,10 +1,11 @@
 """Adapters that fetch a thread of posts and return each post as a first line and a body.
 
-Each kind of source has its own adapter; the conditions, the ranking and the drafts see only the
+Each kind of source has its own adapter; the conditions, the ranking and the channels see only the
 posts it returns, so they work the same on every source.
 """
 import html
 import re
+import time
 from dataclasses import dataclass
 
 import requests
@@ -12,6 +13,9 @@ import requests
 HN_SEARCH = "https://hn.algolia.com/api/v1/search_by_date"
 HN_ITEM = "https://hn.algolia.com/api/v1/items/{}"
 HN_LINK = "https://news.ycombinator.com/item?id={}"
+HN_PAGE = "https://news.ycombinator.com/item?id={}"
+HN_REPLY_FORM = '<textarea name="text"'
+HN_PAUSE = 1.0  # seconds between page requests, so as not to load the site
 HEAD_CHARS = 250  # a first line longer than this has run into the post's body
 
 
@@ -60,11 +64,29 @@ def hn_posts(thread_id):
     return posts
 
 
-ADAPTERS = {"hn_whoishiring": (hn_thread, hn_posts)}
+def takes_replies(page):
+    """Whether an HN item's page offers a reply form; a closed thread's posts show none."""
+    return HN_REPLY_FORM in page
+
+
+def hn_open(post):
+    """Whether the post can still be answered under it. The search service does not say, so the
+    post's page is read once."""
+    time.sleep(HN_PAUSE)
+    page = requests.get(HN_PAGE.format(post.id), headers={"User-Agent": "fenix"}, timeout=30)
+    return takes_replies(page.text)
+
+
+ADAPTERS = {"hn_whoishiring": (hn_thread, hn_posts, hn_open)}
 
 
 def fetch(source, month=None):
     """The title and posts of the thread a source in `sources.yaml` names."""
-    find, read = ADAPTERS[source["type"]]
+    find, read, _ = ADAPTERS[source["type"]]
     thread_id, title = find(source["title"], month)
     return title, read(thread_id)
+
+
+def open_for_replies(source, post):
+    """Whether the post can still be answered under it, by its source's adapter."""
+    return ADAPTERS[source["type"]][2](post)

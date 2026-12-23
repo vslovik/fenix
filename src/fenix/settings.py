@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # The local model service, and the two models it runs.
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 EMBED_MODEL = "nomic-embed-text"  # turns a text into a vector
-CHAT_MODEL = "qwen2.5:7b"  # writes answers and drafts
+CHAT_MODEL = "qwen2.5:7b"  # writes answers
 
 # Files in the repository.
 SEARCH_DIR = ROOT / "search"
@@ -27,13 +27,11 @@ DB_PATH = STATE_DIR / "corpus.db"  # the articles' passages and vectors, built b
 SEEN_FILE = STATE_DIR / "signal_scan_seen.json"  # items the scan has already logged
 BASELINE_FILE = STATE_DIR / "score_baseline.json"  # the last `fenix score` run
 
-# The posts selector's private files, set in `.envrc.local`.
-DRAFTS_DIR = Path(os.environ.get("FENIX_DRAFTS", ROOT / "private" / "posts"))  # its output
-PROFILE_FILE = Path(os.environ.get("FENIX_PROFILE", ROOT / "private" / "profile.md"))  # the user
+# The posts selector's runs, in a private folder that `.envrc.local` may set.
+POSTS_DIR = Path(os.environ.get("FENIX_POSTS", ROOT / "private" / "posts"))
 
-# How many ranked posts a run shows, and how many of them get a draft.
+# How many ranked posts a run shows.
 POSTS_SHOWN = 10
-POSTS_DRAFTED = 5
 
 # The conditions an opening must meet, read from its first line.
 # Remote work passes when it is open to one of these, or names no region at all.
