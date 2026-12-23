@@ -23,14 +23,11 @@ measurement that holds still while the anchor changes.
 
 import json
 from datetime import datetime, timezone
-from pathlib import Path
 
 from .embedding import cosine_similarity, embed
 from .signal_scan import load_positions, split_frontmatter
 
-ROOT = Path(__file__).resolve().parents[2]
-PROBES_DIR = ROOT / "search" / "probes"
-BASELINE_FILE = ROOT / ".state" / "score_baseline.json"
+from .settings import BASELINE_FILE, PROBES_DIR
 
 
 def load_probes() -> list[dict]:

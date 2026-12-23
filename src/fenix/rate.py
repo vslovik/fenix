@@ -21,11 +21,8 @@ rebuild.
 import random
 import re
 from datetime import date
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-LOG_FILE = ROOT / "search" / "signals_log.md"
-RATINGS_FILE = ROOT / "search" / "ratings.md"
+from .settings import LOG_FILE, RATINGS_FILE
 
 SCAN_RE = re.compile(r"^## Scan — (.+?)\s*$")
 POSITION_RE = re.compile(r"^### (\S+)")

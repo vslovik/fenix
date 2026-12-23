@@ -1,12 +1,13 @@
 """fenix — a discovery tool for reading the state of a market.
 
-Five commands, one corpus:
+Six commands:
 
     fenix scan            rank the incoming stream against position descriptions
     fenix ingest          fetch article text, chunk, embed, store
     fenix ask "question"  answer from the corpus, citing the chunks used
     fenix score           score each position against the labelled probe postings
     fenix rate            rate the last scan by hand, and compare with the ranking
+    fenix posts           pick the posts of a thread that meet the conditions, and draft replies
 """
 
 import sys
@@ -36,6 +37,9 @@ def main() -> None:
     elif command == "rate":
         from .rate import rate
         rate()
+    elif command == "posts":
+        from .posts import main as posts_main
+        posts_main(args[1:])
     elif command == "reindex":
         from . import store
         from .embedding import embed

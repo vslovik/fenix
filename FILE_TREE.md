@@ -45,10 +45,16 @@ first markdown cell, a document's title.
     - `__main__.py` — Runs the `fenix` commands when the package is started with `python -m fenix`
     - `ask.py` — Answer a question from the corpus, citing the chunks the answer came from
     - `chunking.py` — Chunking strategy for article text
+    - `conditions.py` — Rules that pass or drop a post by what its first line states about place,
+      engagement and pay
     - `embedding.py` — Local embeddings and generation via Ollama
     - `ingest.py` — Build the retrievable corpus: fetch articles, extract text, chunk, embed, store
+    - `posts.py` — Pick from a thread the posts that meet the user's conditions and match a
+      position, and draft a reply to each for the user to approve and send
     - `rate.py` — Rate scan results by hand, then compare your judgement against the ranking
     - `score.py` — Score every position anchor against labelled probe postings
+    - `settings.py` — Every value Fenix depends on that a person may change: models, addresses,
+      paths, conditions
     - `signal_scan.py` — Fetch new items from signal sources, rank by similarity to each file in
       positions/, log all
     - `source_similarity.py` — Score candidate sources by embedding similarity to a reference —
@@ -56,9 +62,13 @@ first markdown cell, a document's title.
       feedback: find more like what actually scored well, not more like the aggregator you started
       with)
     - `store.py` — SQLite-backed chunk store with vector search via sqlite-vec
+    - `threads.py` — Adapters that fetch a thread of posts and return each post as a first line and
+      a body
 - `tests/`
   - `test_chunking.py` — The chunking strategy is the part of a RAG system most easily got wrong
     silently: bad chunks still retrieve, they just retrieve badly
+  - `test_conditions.py` — The rules on first lines taken from a real hiring thread, with the
+    default settings
   - `test_rate.py` — Log parsing and precision, both pure — no Ollama, no network
   - `test_score.py` — Anchor metrics — pure arithmetic over (score, want) pairs
   - `test_store.py` — Store behaviour that the retrieval path depends on: dedupe, cascade, and that

@@ -12,19 +12,13 @@ See sources.yaml for the seed list, positions/README.md for the position-file fo
 import hashlib
 import json
 import re
-from pathlib import Path
 
 import feedparser
 import yaml
 
-from .embedding import EMBED_MODEL, cosine_similarity, embed
-
-ROOT = Path(__file__).resolve().parents[2]
-SEARCH_DIR = ROOT / "search"
-SOURCES_FILE = SEARCH_DIR / "sources.yaml"
-STATE_FILE = ROOT / ".state" / "signal_scan_seen.json"
-LOG_FILE = SEARCH_DIR / "signals_log.md"
-POSITIONS_DIR = SEARCH_DIR / "positions"
+from .embedding import cosine_similarity, embed
+from .settings import EMBED_MODEL, LOG_FILE, POSITIONS_DIR, SOURCES_FILE
+from .settings import SEEN_FILE as STATE_FILE
 
 
 def split_frontmatter(text: str) -> tuple[dict, str]:

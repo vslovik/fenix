@@ -19,12 +19,13 @@ import yaml
 from . import store
 from .chunking import chunk
 from .embedding import embed
+from .settings import SOURCES_FILE
 
 MIN_ARTICLE_CHARS = 400  # below this, extraction probably failed
 
 
 def load_sources() -> dict:
-    return yaml.safe_load(store.ROOT.joinpath("search", "sources.yaml").read_text())
+    return yaml.safe_load(SOURCES_FILE.read_text())
 
 
 def fetch_article(url: str) -> str | None:

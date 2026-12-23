@@ -62,3 +62,11 @@ signal_sources:
 # forward-looking: it surfaces new posts over time, which by construction includes what
 # wasn't already known. Not building category-2 tooling for now.
 job_board_sources: []
+
+# Threads of posts written to be answered, read by `fenix posts`. Each type has its adapter in
+# src/fenix/threads.py; `title` picks the thread, and the adapter finds each month's by itself.
+threads:
+  - name: "Hacker News: Who is hiring?"
+    type: hn_whoishiring
+    title: "Who is hiring?"
+    status: active

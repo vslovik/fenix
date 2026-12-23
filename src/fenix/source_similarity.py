@@ -8,8 +8,8 @@ One-off discovery utility, not part of the recurring signal_scan.py loop.
 import feedparser
 import requests
 
-OLLAMA_URL = "http://localhost:11434/api/embeddings"
-EMBED_MODEL = "nomic-embed-text"
+from .embedding import EMBED_URL as OLLAMA_URL
+from .settings import EMBED_MODEL
 
 
 def embed(text: str) -> list[float]:

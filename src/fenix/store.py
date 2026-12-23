@@ -15,8 +15,7 @@ from pathlib import Path
 
 import sqlite_vec
 
-ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = ROOT / ".state" / "corpus.db"
+from .settings import DB_PATH
 
 EMBED_DIM = 768  # nomic-embed-text
 

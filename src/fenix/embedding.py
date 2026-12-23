@@ -2,12 +2,10 @@
 
 import requests
 
-OLLAMA_HOST = "http://localhost:11434"
+from .settings import CHAT_MODEL, EMBED_MODEL, OLLAMA_HOST
+
 EMBED_URL = f"{OLLAMA_HOST}/api/embeddings"
 GENERATE_URL = f"{OLLAMA_HOST}/api/generate"
-
-EMBED_MODEL = "nomic-embed-text"
-CHAT_MODEL = "qwen2.5:7b"
 
 
 def embed(text: str) -> list[float]:
