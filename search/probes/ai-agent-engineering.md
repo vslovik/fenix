@@ -17,4 +17,5 @@ retrieval, and event-driven workers on AWS. We care more about judgement in ambi
 than familiarity with any particular framework.
 
 You should have shipped a system where an LLM sits on the critical path and be able to describe how
-you kept it honest: what you measured, what you refused to let the model do, and what broke anyway.
+you kept it reliable: what you measured, what you refused to let the model do, and what broke
+anyway.
